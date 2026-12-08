@@ -1,6 +1,6 @@
 # Marian Zeis
 
-> Marian Zeis is an independent SAP developer and consultant in Mainleus, Germany. He builds ARC-1, an open-source Model Context Protocol (MCP) server for ABAP development, and speaks on SAP development and UI5.
+> Marian Zeis is a Product Engineer and SAP Expert at [Conduct](https://conduct.ai/), based in Mainleus, Germany. He builds ARC-1, an open-source Model Context Protocol (MCP) server for ABAP development, and speaks on SAP development and UI5.
 
 ## Portfolio and sources
 

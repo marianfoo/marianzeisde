@@ -97,6 +97,7 @@ def main():
         "profile", "projects", "contactInfo", "presentations", "videos", "blogPosts", "podcasts", "experience"
     )}
     person, projects, contacts = portfolio["profile"], portfolio["projects"], portfolio["contactInfo"]
+    employer = person["employer"]
     talks, videos, posts = portfolio["presentations"], portfolio["videos"], portfolio["blogPosts"]
     podcasts = portfolio["podcasts"]
     ids = [entry["id"] for entry in projects + talks + podcasts + videos]
@@ -118,6 +119,7 @@ def main():
         "mainEntity": {
             "@type": "Person", "@id": BASE + "/#marian-zeis", "name": person["name"],
             "url": BASE + "/", "jobTitle": person["role"],
+            "worksFor": {"@type": "Organization", "name": employer["name"], "url": employer["url"]},
             "homeLocation": {"@type": "Place", "name": person["location"]},
             "image": BASE + "/data/profile.jpg", "knowsAbout": [
                 "ARC-1", "Model Context Protocol", "SAP BTP", "ABAP", "SAPUI5", "SAP Fiori elements",
@@ -142,6 +144,7 @@ def main():
     homepage = template(
         WEB / "index.html", projects=rows(p for p in projects if p.get("featured")),
         name=escape(person["name"]), role=escape(person["role"]), company=escape(person["company"]),
+        employer_name=escape(employer["name"]), employer_url=escape(employer["url"]),
         location=escape(person["location"]), community_role=escape(person["communityRole"]),
         focus="".join(f"<li>{escape(topic)}</li>" for topic in person["focus"]),
         more_projects=rows(p for p in projects if not p.get("featured")),
@@ -150,7 +153,7 @@ def main():
         videos=rows(featured_videos), contacts=rows(contacts),
     )
     page("/", "Marian Zeis | SAP development, ARC-1 & MCP servers",
-         "Independent SAP developer Marian Zeis builds ARC-1 and open-source MCP servers for ABAP. Explore his projects, articles, talks and podcasts.",
+         f'{person["name"]}, {person["role"]} at {employer["name"]}, builds ARC-1 and open-source MCP servers for ABAP. Explore his projects, articles, talks and podcasts.',
          homepage, f'{legacy_route}\n{json_ld(profile)}\n{analytics}', og_type="profile", markdown=True)
 
     by_year = {}

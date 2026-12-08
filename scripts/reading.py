@@ -40,12 +40,13 @@ def section(title, items, page_url, source_label="Source"):
 
 def write_reading_files(dist, base, portfolio, by_year, featured_videos):
     person = portfolio["profile"]
+    employer = md_link(person["employer"]["name"], person["employer"]["url"])
     home_url = base + "/"
     history_url = base + "/history/"
     home_sections = [
         "# " + md_text(person["name"]),
         md_link("Portfolio on zeis.de", home_url),
-        f'{person["role"]} based in {person["location"]}. I run {person["company"]}.',
+        f'{person["role"]} at {employer}, based in {person["location"]}. I run {person["company"]}.',
         person["communityRole"] + ". My work focuses on " + ", ".join(person["focus"]) + ".",
         section("Projects", portfolio["projects"], home_url, "Project"),
         section("Latest blog posts", portfolio["blogPosts"], home_url, "Read article"),
